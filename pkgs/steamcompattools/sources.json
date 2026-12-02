@@ -1,14 +1,14 @@
 {
   "dw-proton-bin": {
-    "version": "dwproton-11.0-17",
-    "url": "https://dawn.wine/dawn-winery/dwproton/releases/download/dwproton-11.0-17/dwproton-11.0-17-x86_64.tar.xz",
-    "hash": "sha256-58pd22pNMz+lyp7xYn/nxE6Kere4gh3OiHUwuGsoXfk=",
+    "version": "dwproton-11.0-18",
+    "url": "https://dawn.wine/dawn-winery/dwproton/releases/download/dwproton-11.0-18/dwproton-11.0-18-x86_64.tar.xz",
+    "hash": "sha256-F0bNb4rRJmJv3xTrau7/u5zJhzJ2OTotkyBkprQSfng=",
     "steamDisplayName": "DW-Proton"
   },
   "proton-ge-bin": {
-    "version": "GE-Proton11-14",
-    "url": "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-14/GE-Proton11-14-x86_64.tar.gz",
-    "hash": "sha256-Bru3l0AqrvDl+XYC1dYhmy5XqKP49yFjWVJwZzel60Q=",
+    "version": "GE-Proton11-16",
+    "url": "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-16/GE-Proton11-16-x86_64.tar.gz",
+    "hash": "sha256-AIv3wdmorDzC0usW8A2slIDKfGvUGHWm1w0TmFEudWo=",
     "steamDisplayName": "GE-Proton"
   },
   "proton-cachyos-bin": {
