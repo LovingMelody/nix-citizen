@@ -9,9 +9,9 @@
       },
       "branch": "master",
       "submodules": true,
-      "revision": "1011dd97474a1c8c2608f3466429e4df45b36b7c",
+      "revision": "c5a1e6355114b03cea7782f9eb14abd129e218e3",
       "url": null,
-      "hash": "sha256-oXU+dcRYKVa4fC0cNx4mc1493GhLviFd3CGZSVAORjY="
+      "hash": "sha256-L2k+cpAYQUxUqVkPf/2HOZtaVhCC7DrJNpp6XZPWgz0="
     },
     "dxvk-gplasync": {
       "type": "Git",
@@ -51,9 +51,9 @@
       },
       "branch": "master",
       "submodules": true,
-      "revision": "e6642d051706479ef82e19f91f3bf7c741dd3447",
+      "revision": "4fc25a58b24259630378350ef4b2ef4f9f91f99c",
       "url": null,
-      "hash": "sha256-qtv66KIvGsIHYK1Zq8fP92s4vnhw3cJQA4LIFKcUTuw="
+      "hash": "sha256-BiYK7gZYdA7W46B4X999xBpjxXpIV9y1Fi8dY+IB5yA="
     },
     "low_latency_layer": {
       "type": "GitRelease",
@@ -80,9 +80,9 @@
       },
       "branch": "master",
       "submodules": true,
-      "revision": "71cae091b06571e51446cf2a937f0b04c237c04d",
+      "revision": "f8c1cae83aaff30d5bfa20f0e4b0245db5b978d7",
       "url": null,
-      "hash": "sha256-4EHYkhyZwrAJ52btQB//UtRTl5oNnnCpD+sNpAMMz44="
+      "hash": "sha256-tAbMS8GerrsAC+udN0L7PdC2fVMGGAqkD7m+/xaiN4c="
     }
   },
   "version": 8
