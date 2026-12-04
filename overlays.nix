@@ -55,22 +55,14 @@ in rec {
       version = prev.dxvk-nvapi-vkreflex-layer.version + "+${pins.dxvk-nvapi.revision}";
     };
 
-    vkd3d-proton-w32 = prev.vkd3d-proton-w32.override {wine64 = final.wine-astral;};
-    vkd3d-proton-w64 = prev.vkd3d-proton-w64.override {wine64 = final.wine-astral;};
-    vkd3d-proton-w32-git =
-      (final.vkd3d-proton-w32.override {
-        wine64 = final.wine-astral;
-      }).overrideAttrs (o: {
-        src = pins.vkd3d-proton;
-        version = o.version + "+${shortRev pins.vkd3d-proton.revision}";
-      });
-    vkd3d-proton-w64-git =
-      (final.vkd3d-proton-w64.override {
-        wine64 = final.wine-astral;
-      }).overrideAttrs (o: {
-        src = pins.vkd3d-proton;
-        version = o.version + "+${shortRev pins.vkd3d-proton.revision}";
-      });
+    vkd3d-proton-w32-git = final.vkd3d-proton-w32.overrideAttrs (o: {
+      src = pins.vkd3d-proton;
+      version = o.version + "+${shortRev pins.vkd3d-proton.revision}";
+    });
+    vkd3d-proton-w64-git = final.vkd3d-proton-w64.overrideAttrs (o: {
+      src = pins.vkd3d-proton;
+      version = o.version + "+${shortRev pins.vkd3d-proton.revision}";
+    });
 
     dxvk-nvapi-w32-git = final.dxvk-nvapi-w32.overrideAttrs (o: {
       version = o.version + "${shortRev pins.dxvk-nvapi.revision}";
