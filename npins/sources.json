@@ -9,9 +9,9 @@
       },
       "branch": "master",
       "submodules": true,
-      "revision": "c5a1e6355114b03cea7782f9eb14abd129e218e3",
+      "revision": "2af99a7fe0e0e6370e5ebaa267459ba4fc639751",
       "url": null,
-      "hash": "sha256-L2k+cpAYQUxUqVkPf/2HOZtaVhCC7DrJNpp6XZPWgz0="
+      "hash": "sha256-opwbg54EZoJEyyQx58FZr1WGC+X7JNGK4XwVIXIUXNA="
     },
     "dxvk-gplasync": {
       "type": "Git",
@@ -80,9 +80,9 @@
       },
       "branch": "master",
       "submodules": true,
-      "revision": "f8c1cae83aaff30d5bfa20f0e4b0245db5b978d7",
+      "revision": "16ff748bd71a8662ac993fdf66f79370357608c4",
       "url": null,
-      "hash": "sha256-tAbMS8GerrsAC+udN0L7PdC2fVMGGAqkD7m+/xaiN4c="
+      "hash": "sha256-A8SwR06M6fx1BlVE6J6BQIebrfNQYhFNSa1hJY6uZyY="
     }
   },
   "version": 8
