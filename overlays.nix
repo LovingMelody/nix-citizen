@@ -5,7 +5,6 @@
 }: let
   inherit (inputs.nixpkgs.lib) optional;
   # inherit (inputs.nixpkgs.lib) assertOneOf optionalString warn;
-  pins = import "${self}/npins";
   shortRev = s: builtins.substring 0 7 s;
   # mkDeprecated = variant: return: {
   #   target,
@@ -47,7 +46,9 @@ in rec {
         ++ optional (!builtins.elem ./patches/ge-xwayland-pointer-warp-fix.patch (p.patches or [])) ./patches/ge-xwayland-pointer-warp-fix.patch;
     });
   };
-  _nix-citizen = final: prev: {
+  _nix-citizen = final: prev: let
+    pins = builtins.mapAttrs (_: p: p {pkgs = final;}) (import "${self}/npins" {});
+  in {
     low-latency-layer = prev.low-latency-layer.override {inherit pins;};
 
     dxvk-nvapi-vkreflex-layer-git = final.dxvk-nvapi-vkreflex-layer.overrideAttrs {
