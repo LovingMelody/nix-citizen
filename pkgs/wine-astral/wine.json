@@ -1,15 +1,15 @@
 {
   "url": "https://gitlab.winehq.org/wine/wine.git",
-  "rev": "42c95e676ec8d00245af5839d39ba330dc6576d0",
-  "date": "2026-12-04T20:58:22+01:00",
-  "path": "/nix/store/3mmidd4d577gssbwy39akkjizi7c95d1-wine",
-  "sha256": "0b1lxqggzwvx87wsr75w6l381nd42plp090w6xcsa3plndhi0mn8",
-  "hash": "sha256-yFYQYbP0DqVZNxwkcOkVpNmABjW8nKz5QX3z/x7uNCw=",
+  "rev": "a2dbe4e6354dfa797077a08d9674ddd274530a98",
+  "date": "2026-12-11T21:55:57+01:00",
+  "path": "/nix/store/3a8ypqbw6rn05ajhs1i8cx6h6mcqx7ry-wine",
+  "sha256": "03hbmr0j2pf3vx66i4jw2n6i80c3nxkah7h855id0l6rx6a5gl1s",
+  "hash": "sha256-OtBXlOnZUNBiKQgeqGa3gwEUjRVckmhM38NdIUGuCw4=",
   "fetchLFS": false,
   "fetchSubmodules": true,
   "deepClone": false,
   "fetchTags": false,
   "leaveDotGit": false,
   "rootDir": "",
-  "version": "12.0-rc1"
+  "version": "12.0-rc2"
 }
