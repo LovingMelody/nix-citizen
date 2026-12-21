@@ -24,6 +24,11 @@ rsi-launcher --shell
 winecfg
 ```
 
+### Launcher window is blank
+
+On NVK (nouveau), if part of the window is black, try
+`extraEnvVars.WINE_VK_MANAGED_LINEAR = "1";`.
+
 ## Additional Overrides
 
 This package has an additional overrides

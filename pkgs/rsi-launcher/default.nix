@@ -190,9 +190,8 @@ in
         # If the environment variable is not set, dxvk-nvapi may not locate the required deps
         # This is just a simple check if the environment variable is not set and to set it if it's in the
         # usual NixOS path. This shouldn't be needed on other distros so the paths are not checked.
-        if [ ! -v "$NVIDIA_WINE_DLL_DIR" ] && [ ! -d "$NVIDIA_WINE_DLL_DIR" ] && [ -d /run/opengl-driver/lib/nvidia/wine ]; then
+        if [ ! -d "${"\${NVIDIA_WINE_DLL_DIR:-}"}" ] && [ -d /run/opengl-driver/lib/nvidia/wine ]; then
           export NVIDIA_WINE_DLL_DIR='/run/opengl-driver/lib/nvidia/wine'
-          # Also set experimental DXVK-NVAPI var if its present. This is just a way to ensure the system is using NVIDIA
           export DXVK_NVAPI_D3D12_NV_SHADER_EXTN=1
         fi
 
@@ -267,11 +266,12 @@ in
         ''}
         # Enforce wayland driver if not using x11
         # Vulkan doesnt work without this
+        # older wine used to need `--in-progress-gpu` if your launcher is
+        # behaving odd try `launchCommand = "%command% --in-process-gpu"`.
         ${
           lib.optionalString enforceWaylandDrv ''
-            if [ $XDG_SESSION_TYPE != "x11" ]; then
-              WINEDLLOVERRIDES="${"\${WINEDLLOVERRIDES};winex11.drv=d"}"
-              set -- "$@" "--in-process-gpu"
+            if [ "${"\${XDG_SESSION_TYPE:-}"}" != "x11" ]; then
+              export WINEDLLOVERRIDES="${"\${WINEDLLOVERRIDES:+\${WINEDLLOVERRIDES};}"}winex11.drv=d"
             fi
           ''
         }
@@ -302,6 +302,11 @@ in
         # Restart wineserver
         wineserver -k
         wineserver
+
+        # Don't forward this script's own flags to the launcher
+        case "${"\${1:-}"}" in
+          --force-install|--remove-eac-dir) shift ;;
+        esac
 
         ${preCommands}
         ${
