@@ -9,9 +9,9 @@
       },
       "branch": "master",
       "submodules": true,
-      "revision": "104cf5c72298db77b12e86bb5159b1b6c077c1dc",
+      "revision": "a7345f71f16556deadb4cb3afa4f284e5c976c0c",
       "url": null,
-      "hash": "sha256-ZdKncgoRU+qbeS8MTJeIDBo4FOkQMCAO8lLVqofl7RY="
+      "hash": "sha256-ss0IhEQ8AfvDN0It+oUmUmf2vWVvV6Px+h+f/dJPj1I="
     },
     "dxvk-gplasync": {
       "type": "Git",
