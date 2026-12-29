@@ -1,0 +1,21 @@
+{
+  "version": "11.23-1",
+  "variants": {
+    "tkg-experimental": {
+      "url": "https://github.com/starcitizen-lug/lug-wine-experimental/releases/download/11.23-1/lug-wine-tkg-experimental-git-11.23-1.tar.gz",
+      "hash": "sha256-0uWcbsVjar+nJD3O3yLUACDfdc8NarbixcydA5NtwnQ="
+    },
+    "tkg-experimental-wayland": {
+      "url": "https://github.com/starcitizen-lug/lug-wine-experimental/releases/download/11.23-1/lug-wine-tkg-experimental-wayland-git-11.23-1.tar.gz",
+      "hash": "sha256-isvOiJVPql2TqOBH5NILiInuBIv1yiDuBoT2+NG+kgg="
+    },
+    "tkg-staging-experimental": {
+      "url": "https://github.com/starcitizen-lug/lug-wine-experimental/releases/download/11.23-1/lug-wine-tkg-staging-experimental-git-11.23-1.tar.gz",
+      "hash": "sha256-nrgWBG7tQatTgnmI8+s5+85gKGO+QIS7+XqqcihQ5ZQ="
+    },
+    "tkg-staging-experimental-wayland": {
+      "url": "https://github.com/starcitizen-lug/lug-wine-experimental/releases/download/11.23-1/lug-wine-tkg-staging-experimental-wayland-git-11.23-1.tar.gz",
+      "hash": "sha256-uB2D5/3xd7GhxBWBprBKH6T8NxHaai0XOEAfChI6bpY="
+    }
+  }
+}

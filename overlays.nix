@@ -128,6 +128,7 @@ in rec {
     lug-helper =
       final.callPackage ./pkgs/lug-helper {winetricks = final.winetricks-git;};
     lug-wine-bin = final.callPackage ./pkgs/lug-wine-bin {};
+    lug-wine-experimental-bin = final.callPackage ./pkgs/lug-wine-experimental-bin {};
   };
 
   steamcompattools = final: prev: let

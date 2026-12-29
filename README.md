@@ -21,6 +21,7 @@ flakes please see the
 | [rsi-launcher-umu](./overlays.nix)                                                  | Same as `rsi-launcher` but uses umu-launcher & proton-ge                                                                               |
 | [lug-helper](./pkgs/lug-helper)                                                     | Star Citizen's Linux Users Group Helper Script. Includes a setup script if you wish to use lutris instead of the rsi-launcher package. |
 | [wine-astral](./flake.nix)                                                          | Custom Wine build (TKG, Lug, Staging + Some other patches)                                                                             |
+| [lug-wine-experimental-bin](./pkgs/lug-wine-experimental-bin)                       | Prebuilt LUG experimental Wine. Override with `staging = true;` and/or `useWayland = true;` for the other builds                       |
 
 ### Cachix
 

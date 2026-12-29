@@ -70,6 +70,7 @@
           gameglass
           lug-helper
           lug-wine-bin
+          lug-wine-experimental-bin
           rsi-launcher
           rsi-launcher-git
           rsi-launcher-umu

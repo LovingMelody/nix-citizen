@@ -11,6 +11,8 @@ if [ "${1:-}" != "--cache-only" ]; then
 	./pkgs/gameglass/update.sh
 	# lug-wine-bin
 	./pkgs/lug-wine-bin/update.sh
+	# lug-wine-experimental-bin
+	./pkgs/lug-wine-experimental-bin/update.sh
 
 	# Compattools
 	./pkgs/steamcompattools/update.sh
@@ -37,7 +39,7 @@ if [ "${1:-}" = "--cache" ] || [ "${1:-}" = "--cache-only" ]; then
 
 	pkgs=(
 		'rsi-launcher' 'rsi-launcher-git' 'lug-helper' 'gameglass' 'rsi-launcher-umu'
-		'lug-wine-bin' 'proton-ge-bin' 'dw-proton-bin' 'proton-cachyos-bin' 'proton-em-bin'
+		'lug-wine-bin' 'lug-wine-experimental-bin' 'proton-ge-bin' 'dw-proton-bin' 'proton-cachyos-bin' 'proton-em-bin'
 	)
 
 	targets=()
