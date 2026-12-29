@@ -71,6 +71,7 @@ in
         (type == "directory" && (lib.hasPrefix path wineDir))
         || (type != "directory" && (lib.hasPrefix wineDir path));
     };
+    wineBase = "${nixpkgs-wine}/pkgs/applications/emulators/wine/base.nix";
     updatedHeaders =
       if (lib.versionAtLeast linuxHeaders.version MIN_KERNEL_VERSION_NTSYNC)
       then linuxHeaders
@@ -106,13 +107,18 @@ in
       mainProgram = "wine";
     };
   in
-    ((callPackage "${nixpkgs-wine}/pkgs/applications/emulators/wine/base.nix"
-      (lib.recursiveUpdate base {
-        pname = "wine-astral-full";
-        version = (builtins.fromJSON (builtins.readFile ./wine.json)).version + "-${builtins.substring 0 7 astralSources.wine.rev}";
-        src = null; # astralSources.wine;
-        patches = [];
-      })).override {
+    ((callPackage wineBase
+      (lib.recursiveUpdate base ({
+          pname = "wine-astral-full";
+          version = (builtins.fromJSON (builtins.readFile ./wine.json)).version + "-${builtins.substring 0 7 astralSources.wine.rev}";
+          src = null; # astralSources.wine;
+          patches = [];
+        }
+        # Required by base.nix since nixpkgs#598316, older versions don't accept it.
+        # Only used with llvmSupport, which is off by default on x86_64.
+        // lib.optionalAttrs (lib.functionArgs (import wineBase) ? llvm-mingw) {
+          llvm-mingw = callPackage "${nixpkgs-wine}/pkgs/applications/emulators/wine/llvm-mingw.nix" {};
+        }))).override {
       inherit
         gettextSupport
         fontconfigSupport
