@@ -20,7 +20,7 @@ if [ "${1:-}" != "--cache-only" ]; then
 	npins update
 
 	# Update wine-astral sources (after pins are updated)
-	./pkgs/wine-astral/update.sh
+	./pkgs/wine-astral/update.sh || exit 1
 
 	nix fmt
 fi

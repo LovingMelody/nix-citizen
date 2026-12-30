@@ -1,89 +1,85 @@
 #!/usr/bin/env nix-shell
-#! nix-shell -i bash -p curl jaq nix-prefetch-git
+#! nix-shell -i bash -p coreutils curl gnused jq nix nix-prefetch-git
+# shellcheck shell=bash
 
-# This has to be run after wine()
-vkSources() {
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")"
 
-	INFO="pkgs/wine-astral/vk.json"
-
-	src=$(jaq -r .path <'pkgs/wine-astral/wine.json')
-	VERSION=$(sed -nE 's/^[[:space:]]*VK_XML_VERSION[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/p' "$src/dlls/winevulkan/make_vulkan" | head -n1)
-
-	LAST_CHECKED_VERSION="$(jaq -r .version "$INFO")"
-
-	# If it's the same as current, skip other steps
-	if [ "$VERSION" == "$LAST_CHECKED_VERSION" ]; then
-		return
+# Stage all fetches together. Wine and its Vulkan XMLs must stay in sync.
+work=$(mktemp -d .update.XXXXXXXX)
+stage=OpenXR
+cleanup() {
+	local status=$?
+	if ((status != 0)); then
+		echo "[wine-astral] Failed to update $stage" >&2
 	fi
+	rm -rf "$work"
+}
+trap cleanup EXIT
 
-	url="https://raw.githubusercontent.com/KhronosGroup/Vulkan-Docs/v$VERSION/xml/vk.xml"
-	url2="https://raw.githubusercontent.com/KhronosGroup/Vulkan-Docs/v$VERSION/xml/video.xml"
-
-	HASH="$(nix store prefetch-file "$url" --json | jaq -r .hash)"
-	HASH2="$(nix store prefetch-file "$url2" --json | jaq -r .hash)"
-
-	jaq -n \
-		--arg version "$VERSION" \
-		--arg vk_hash "$HASH" \
-		--arg video_hash "$HASH2" \
-		'{version: $version, vk_hash: $vk_hash, video_hash: $video_hash}' >"$INFO"
+pin_git() {
+	stage=$1
+	shift
+	nix-prefetch-git --quiet "$@" >"$work/$stage.json"
+	jq -se 'length == 1 and (.[0] |
+		(.rev | test("^[0-9a-f]{40}$")) and (.url | length > 0) and
+		(.hash | test("^sha256-[A-Za-z0-9+/]{43}=$")) and
+		(.fetchSubmodules | type == "boolean"))' "$work/$stage.json" >/dev/null
 }
 
-openxr() {
-	INFO="pkgs/wine-astral/openxr.json"
-
-	# GitHub API URL
-	# We limit to 1 result to get the most recent commit
-	BRANCH='bleeding-edge' # 'proton_11.0'
-	URL="https://api.github.com/repos/ValveSoftware/Proton/commits?sha=$BRANCH&path=wineopenxr&per_page=1"
-
-	# Fetch data and extract the SHA hash
-	LATEST_REV=$(curl -s "$URL" | jaq -r '.[0].sha')
-
-	if [ "$LATEST_REV" != "null" ] && [ "$LATEST_REV" != "$(jaq -r '.rev' "$INFO")" ]; then
-		nix-prefetch-git --rev "$LATEST_REV" --sparse-checkout wineopenxr --quiet 'https://github.com/ValveSoftware/Proton.git' >$INFO
-	else
-		[ "$LATEST_REV" != "null" ] || echo "[wine-astral][openxr]: Error: Could not retrieve hash. Verify the path and branch names."
-	fi
+file_hash() {
+	nix store prefetch-file "$1" --json |
+		jq -er '.hash | select(test("^sha256-[A-Za-z0-9+/]{43}=$"))'
 }
 
-lugPatches() {
-	INFO="pkgs/wine-astral/lug-patches.json"
-	nix-prefetch-git --no-deepClone --branch-name main --quiet 'https://github.com//starcitizen-lug/patches' >$INFO
-}
+proton=https://api.github.com/repos/ValveSoftware/Proton
+rev=$(curl -fsSL "$proton/commits?sha=bleeding-edge&path=wineopenxr&per_page=1" |
+	jq -er '.[0].sha | select(test("^[0-9a-f]{40}$"))')
+if [[ $rev != "$(jq -r .rev openxr.json)" ]]; then
+	pin_git openxr --rev "$rev" --sparse-checkout wineopenxr https://github.com/ValveSoftware/Proton.git
+fi
 
-wineTKG() {
-	INFO="pkgs/wine-astral/wine-tkg-git.json"
-	nix-prefetch-git --no-deepClone --branch-name master --quiet 'https://github.com/Frogging-Family/wine-tkg-git.git' >$INFO
-}
-wine() {
-	INFO="pkgs/wine-astral/wine.json"
-	if output=$(nix-prefetch-git --fetch-submodules --no-deepClone --branch-name master --quiet 'https://gitlab.winehq.org/wine/wine.git'); then
-		src=$(jaq -r .path <<<"$output")
-		version=$(cat "$src/VERSION")
-		jaq --arg version "${version##"Wine version "}" '.version = $version' <<<"$output" >"$INFO"
-	fi
+pin_git lug-patches --no-deepClone --branch-name main https://github.com/starcitizen-lug/patches
+pin_git wine-tkg-git --no-deepClone --branch-name master https://github.com/Frogging-Family/wine-tkg-git.git
+wine_flags=(--fetch-submodules --no-deepClone --branch-name master)
+pin_git wine "${wine_flags[@]}" https://gitlab.winehq.org/wine/wine.git
+pin_git wine-staging "${wine_flags[@]}" https://gitlab.winehq.org/wine/wine-staging.git
 
+stage=Wine
+src=$(jq -er '.path | select(startswith("/"))' "$work/wine.json")
+version=$(cat "$src/VERSION")
+version=${version#"Wine version "}
+[[ -n $version ]] || {
+	echo "Missing Wine version" >&2; exit 1
 }
-wineStaging() {
-	INFO="pkgs/wine-astral/wine-staging.json"
-	nix-prefetch-git --fetch-submodules --no-deepClone --branch-name master --quiet 'https://gitlab.winehq.org/wine/wine-staging.git' >$INFO
-}
-wineMono() {
+jq --arg version "$version" '.version = $version' "$work/wine.json" >"$work/versioned"
+mv "$work/versioned" "$work/wine.json"
 
-	INFO="pkgs/wine-astral/mono.json"
-	version="$(curl -fsSL "https://api.github.com/repos/wine-mono/wine-mono/releases/latest" | jaq -r '.tag_name')"
-
-	if [ "$(jaq -r ".version" "$INFO")" != "$version" ]; then
-		if output=$(nix store prefetch-file "https://github.com/wine-mono/wine-mono/releases/download/${version}/${version}-x86.msi" --json); then
-			jaq --arg version "$version" '.version = $version' <<<"$output" >"$INFO"
-		fi
-	fi
+stage="Vulkan XML"
+vk=$(sed -nE 's/^[[:space:]]*VK_XML_VERSION[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/p' "$src/dlls/winevulkan/make_vulkan")
+[[ $vk =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || {
+	echo "Invalid Vulkan XML version" >&2; exit 1
 }
-openxr || echo "[wine-astral][openxr]: Failed to update source"
-lugPatches || echo "[wine-astral][lug]: Failed to update source"
-wineTKG || echo "[wine-astral][wine-tkg]: Failed to update source"
-wine || echo "[wine-astral][wine]: Failed to update source"
-wineStaging || "[wine-astral][wine staging]: Failed to update source"
-vkSources || echo "[wine-astral][vk]: Failed to update sources"
-wineMono || echo "[wine-astral][mono]: Update failed"
+if [[ $vk != "$(jq -r .version vk.json)" ]]; then
+	xml=https://raw.githubusercontent.com/KhronosGroup/Vulkan-Docs/v$vk/xml
+	vk_hash=$(file_hash "$xml/vk.xml")
+	video_hash=$(file_hash "$xml/video.xml")
+	jq -n --arg version "$vk" --arg vk_hash "$vk_hash" --arg video_hash "$video_hash" \
+		'$ARGS.named' >"$work/vk.json"
+fi
+
+stage=Mono
+mono=$(curl -fsSL https://api.github.com/repos/wine-mono/wine-mono/releases/latest |
+	jq -er '.tag_name | select(startswith("wine-mono-"))')
+if [[ $mono != "$(jq -r .version mono.json)" ]]; then
+	nix store prefetch-file "https://github.com/wine-mono/wine-mono/releases/download/$mono/$mono-x86.msi" --json |
+		jq -se --arg version "$mono" '
+			select(length == 1) | .[0] |
+			select(.hash | test("^sha256-[A-Za-z0-9+/]{43}=$")) |
+			.version = $version' >"$work/mono.json"
+fi
+
+for pin in "$work"/*.json; do
+	stage=${pin##*/}
+	mv -f "$pin" .
+done
