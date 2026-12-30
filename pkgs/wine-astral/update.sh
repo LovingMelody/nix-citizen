@@ -55,6 +55,23 @@ version=${version#"Wine version "}
 jq --arg version "$version" '.version = $version' "$work/wine.json" >"$work/versioned"
 mv "$work/versioned" "$work/wine.json"
 
+# Staging's VERSION is diagnostic only. The source pin was validated above.
+check_staging() {
+	local dir staging
+	dir=$(jq -er '.path | select(startswith("/"))' "$work/wine-staging.json") || return 1
+	[[ -r $dir/staging/VERSION ]] || return 1
+	staging=$(cat "$dir/staging/VERSION") || return 1
+	staging=${staging#"Wine Staging "}
+	[[ -n $staging ]] || return 1
+
+	if [[ $version == "$staging" ]]; then
+		echo "[wine-astral] Wine and Wine Staging both report $version"
+	else
+		echo "Warning: Wine $version and Wine Staging $staging differ" >&2
+	fi
+}
+check_staging || echo "Warning: could not compare Wine and Wine Staging versions" >&2
+
 stage="Vulkan XML"
 vk=$(sed -nE 's/^[[:space:]]*VK_XML_VERSION[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/p' "$src/dlls/winevulkan/make_vulkan")
 [[ $vk =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || {
