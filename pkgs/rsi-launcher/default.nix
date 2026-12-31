@@ -296,11 +296,6 @@ in
             gamemode=""
         fi
 
-        # This helps fixes SC bugs when wine is detected
-        ${HideWineExports}
-        # Optionally Hide the tray icon in SC since it doesn't go to tray on wayland
-        ${HideTrayIcon}
-
         # Restart wineserver
         wineserver -k
         wineserver
