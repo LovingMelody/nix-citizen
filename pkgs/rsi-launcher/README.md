@@ -29,6 +29,15 @@ winecfg
 On NVK (nouveau), if part of the window is black, try
 `extraEnvVars.WINE_VK_MANAGED_LINEAR = "1";`.
 
+### "GPU Crash Vulkan ... Device Timeout" near the main menu
+
+Set `programs.rsi-launcher.hidewine = true;`, or override the package with
+`hidewine = true;`. Requires `lug-wine-experimental-bin` or `wine-astral`.
+
+This hides Wine from RSI's crash reports, only use it if you get this crash.
+Please report it to
+[STARC-225883](https://issue-council.robertsspaceindustries.com/projects/STAR-CITIZEN/issues/STARC-225883).
+
 ## Additional Overrides
 
 This package has an additional overrides
