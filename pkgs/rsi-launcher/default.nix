@@ -222,6 +222,9 @@ in
               tricksInstalled = 1;
             }}
 
+                # winetricks puts this in the wrong 32-bit key, breaking rundll32 in wineboot -u
+                wine reg add 'HKLM\Software\Microsoft\.NETFramework' /v OnlyUseLatestCLR /t REG_DWORD /d 1 /f /reg:32
+
                 wineprefix-preparer
 
                 for trick in "${"\${tricks[@]}"}"; do
