@@ -266,12 +266,11 @@ in
         ''}
         # Enforce wayland driver if not using x11
         # Vulkan doesnt work without this
-        # older wine used to need `--in-progress-gpu` if your launcher is
-        # behaving odd try `launchCommand = "%command% --in-process-gpu"`.
         ${
           lib.optionalString enforceWaylandDrv ''
             if [ "${"\${XDG_SESSION_TYPE:-}"}" != "x11" ]; then
               export WINEDLLOVERRIDES="${"\${WINEDLLOVERRIDES:+\${WINEDLLOVERRIDES};}"}winex11.drv=d"
+              set -- "$@" "--in-process-gpu"
             fi
           ''
         }
