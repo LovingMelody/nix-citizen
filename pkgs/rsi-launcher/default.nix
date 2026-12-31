@@ -232,6 +232,9 @@ in
                    fi
                 done
 
+                # dotnet48 leaves the prefix on win7
+                wine winecfg -v win10
+
                 # dlss fixes
                 for dll in 'cryptbase.dll' 'devobj.dll' 'drvstore.dll'; do
                   if [ ! -e "$WINEPREFIX/drive_c/windows/system32/$dll" ]; then
