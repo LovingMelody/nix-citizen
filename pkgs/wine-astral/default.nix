@@ -174,7 +174,6 @@ in
       lugBlacklist = [
         # "10.2+_eac_fix.patch"
         "winewayland-no-enter-move-if-relative.patch"
-        "hidewineexports.patch"
         "reg_show_wine.patch"
         "reg_hide_wine.patch"
         "printkey_x11-staging.patch"
