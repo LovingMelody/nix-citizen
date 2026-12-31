@@ -39,7 +39,7 @@ in
       inherit
         (
           if arm
-          then sources.proton-cachyos-amd64-bin
+          then sources.proton-cachyos-arm64-bin
           else if v3
           then sources.proton-cachyos-x86_64_v3-bin
           else sources.proton-cachyos-bin
