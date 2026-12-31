@@ -134,7 +134,7 @@ in rec {
   steamcompattools = final: prev: let
     compattools = final.callPackage ./pkgs/steamcompattools {inherit (prev) proton-ge-bin;};
   in {
-    inherit (compattools) proton-ge-bin dw-proton-bin proton-cachyos-bin proton-em-bin;
+    inherit (compattools) proton-ge-bin dw-proton-bin proton-cachyos-bin;
   };
 
   default = inputs.nixpkgs.lib.composeManyExtensions [
