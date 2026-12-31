@@ -70,7 +70,7 @@
         default = smartPackage "rsi-launcher";
         apply = rsi-launcher:
           rsi-launcher.override (_old: {
-            inherit (cfg) enforceWaylandDrv;
+            inherit (cfg) enforceWaylandDrv hidewine hidetray;
             gameScopeEnable = cfg.gamescope.enable;
             gameScopeArgs = cfg.gamescope.args;
             gamescope = cfg.gamescope.package;
@@ -153,6 +153,13 @@
         default = true;
         description = "enforce wayland drv if wayland is detected. May help with Vulkan though is problematic for some WMs. Also helps with cursor issues";
       };
+      hidewine = mkEnableOption "hiding Wine from Star Citizen. Needs a Wine build with the hidewineexports patch";
+      hidetray = mkOption {
+        type = types.bool;
+        default = cfg.enforceWaylandDrv;
+        defaultText = lib.literalExpression "config.programs.rsi-launcher.enforceWaylandDrv";
+        description = "Hide the tray icon";
+      };
     };
   in {
     options.nix-citizen.starCitizen =
@@ -226,6 +233,8 @@
             disableEAC
             enableNTsync
             enforceWaylandDrv
+            hidetray
+            hidewine
             includeOverlay
             location
             package
