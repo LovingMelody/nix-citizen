@@ -7,7 +7,7 @@
 While it is possible to install this without using nix flakes. I'm not familiar
 with this and cannot provide assistance. If you would like to learn how to use
 flakes please see the
-[Nixos & Flakes Book (unoffical)](https://nixos-and-flakes.thiscute.world/)
+[Nixos & Flakes Book (unofficial)](https://nixos-and-flakes.thiscute.world/)
 
 ### Whats included in this flake
 
@@ -181,6 +181,6 @@ Documentation for how to enable this can be found here:
 ## Credits
 
 - [starcitizen-lug/lug-helper](https://github.com/starcitizen-lug/lug-helper) -
-  Layed the ground work for the star-citizen package
+  Laid the ground work for the star-citizen package
 - [fufexan/nix-gaming](https://github.com/fufexan/nix-gaming) - Maintaining
   Wine-GE & DXVK packages
